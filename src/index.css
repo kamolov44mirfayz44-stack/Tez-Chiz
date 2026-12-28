@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-paper: #ffffff;
+  --color-sun: #ffd11a;
+  --color-sun-deep: #f2be00;
+  --color-sun-soft: #fff6c9;
+  --color-ok: #059669;
+  --color-ok-soft: #dcfce7;
+  --color-bad: #dc2626;
+  --color-bad-soft: #fee2e2;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.ink-shadow {
+  box-shadow: 0 4px 0 0 #18181b;
+}
+
+.ink-shadow-sm {
+  box-shadow: 0 2px 0 0 #18181b;
+}
+
+.ink-shadow-lg {
+  box-shadow: 0 6px 0 0 #18181b;
+}
+
+.ink-btn {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.ink-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ink-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #18181b;
+}
+
+.paper-dots {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sun-dots {
+  background-color: #ffd11a;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.09) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+@keyframes doodleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--doodle-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--doodle-rot, 0deg));
+  }
+}
+
+.doodle-float {
+  animation: doodleFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes urgentTick {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.urgent-tick {
+  animation: urgentTick 500ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float,
+  .pop-in,
+  .urgent-tick {
+    animation: none;
+  }
+
+  .ink-btn {
+    transition: background-color 140ms ease;
+  }
+}

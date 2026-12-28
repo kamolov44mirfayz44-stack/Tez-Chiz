@@ -1,0 +1,6 @@
+{
+  "name": "Tez Chiz!",
+  "description": "10 soniyada rasm chizing va sun'iy intellekt chizganingizni qanchalik tez topishini sinab ko'ring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
